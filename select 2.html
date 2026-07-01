@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randika Mangalagama | Portfolio</title>
+    
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg-dark: #020202; 
+            --glass-bg: linear-gradient(135deg, rgba(25, 25, 25, 0.5) 0%, rgba(10, 10, 10, 0.3) 100%);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-border-light: rgba(255, 255, 255, 0.25);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Background Canvas */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0f0f0f 0%, #000000 100%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #555; border-radius: 10px; }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10vh 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+        }
+
+        /* --- PREMIUM LIQUID GLASS EFFECT --- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-light);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.7), inset 0 2px 20px rgba(255,255,255,0.03);
+            transition: all 0.4s ease;
+        }
+
+        .glass:hover {
+            border-top-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9), inset 0 2px 30px rgba(255,255,255,0.05);
+            transform: translateY(-4px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .hero-avatar {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.15);
+            box-shadow: 0 0 50px rgba(255,255,255,0.08);
+            z-index: 2;
+            position: relative;
+            transition: 0.4s ease;
+        }
+
+        .hero-avatar:hover {
+            border-color: rgba(255,255,255,0.4);
+            transform: scale(1.02);
+            box-shadow: 0 0 60px rgba(255,255,255,0.15);
+        }
+
+        /* Hero Social Links */
+        .hero-socials {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .hero-socials a {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .hero-socials a:hover {
+            color: var(--text-main);
+            transform: translateY(-3px);
+            text-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero h2 {
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-card {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            padding: 45px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .about-text h3 { font-size: 1.8rem; margin-bottom: 25px; font-weight: 700; letter-spacing: -0.5px; }
+        .about-text p { font-size: 1.05rem; line-height: 1.8; color: var(--text-dim); margin-bottom: 18px; }
+        .about-text strong { color: var(--text-main); font-weight: 600; }
+
+        /* --- SOFTWARE TICKER (Unbreakable Natively White SVG Look) --- */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .ticker-move {
+            display: flex;
+            width: max-content;
+            align-items: center;
+            animation: ticker 35s linear infinite;
+        }
+
+        .ticker-item {
+            height: 40px; 
+            width: auto;
+            margin: 0 45px;
+            object-fit: contain;
+            opacity: 0.35; /* This directly provides the transparent white look */
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* --- QUALIFICATIONS BENTO --- */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .bento-card {
+            padding: 35px;
+        }
+
+        .bento-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        .list-item span.highlight {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .about-card { grid-template-columns: 1fr; padding: 30px; }
+            .hero-avatar { width: 160px; height: 160px; }
+            .hero h1 { font-size: 2.8rem; }
+            .ticker-item { height: 32px; margin: 0 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Network Particles Background -->
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="container">
+        
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <div class="hero-img-wrapper">
+                <img src="your-suit-image.jpg" alt="Randika Mangalagama" class="hero-avatar">
+            </div>
+            
+            <div class="hero-socials">
+                <a href="https://github.com/randikamangalagama" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/randika-mangalagama/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:randikamangalagama@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <h1>Randika Mangalagama</h1>
+            <h2>Founder, Vexon Studios</h2>
+        </div>
+
+        <!-- ABOUT SECTION -->
+        <div class="glass about-card">
+            <div>
+                <img src="your-tshirt-image.jpg" alt="Creative Professional" class="about-image">
+            </div>
+            <div class="about-text">
+                <h3>The Architect of Vexon</h3>
+                <p>I am a Sri Lankan creative professional and web developer, driven by a dark, cinematic visual aesthetic. I specialize in high-end video editing, precision photo retouching, and modern front-end web architecture.</p>
+                <p>As the founder of <strong>Vexon Studios</strong> and its specialized division, <strong>Vexon Photography</strong>, I am building a comprehensive digital agency. We are currently architecting the infrastructure to deliver premium photography, videography, graphic design, and professional printing services to the market.</p>
+            </div>
+        </div>
+
+        <!-- UNBREAKABLE SOFTWARE LOGOS -->
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                <!-- SET 1 -->
+                <!-- Inline SVG Data URIs for Adobe (Unbreakable) -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EPs%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Photoshop">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EPr%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Premiere Pro">
+                
+                <!-- Highly reliable SimpleIcons CDN for pure white logos -->
+                <img src="https://cdn.simpleicons.org/googlegemini/white" class="ticker-item" alt="Gemini">
+                <img src="https://cdn.simpleicons.org/openai/white" class="ticker-item" alt="ChatGPT">
+                <img src="https://cdn.simpleicons.org/anthropic/white" class="ticker-item" alt="Claude">
+                <img src="https://cdn.simpleicons.org/firebase/white" class="ticker-item" alt="Firebase">
+                <img src="https://cdn.simpleicons.org/replit/white" class="ticker-item" alt="Replit">
+                <img src="https://cdn.simpleicons.org/visualstudiocode/white" class="ticker-item" alt="VS Code">
+                
+                <!-- More Inline Adobe SVGs -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EAe%3C/text%3E%3C/svg%3E" class="ticker-item" alt="After Effects">
+                <img src="https://cdn.simpleicons.org/blender/white" class="ticker-item" alt="Blender">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EBr%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Bridge">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EMe%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Media Encoder">
+                
+                <img src="https://cdn.simpleicons.org/davinciresolve/white" class="ticker-item" alt="DaVinci Resolve">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EAu%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Audition">
+                
+                <!-- SET 2 (Duplicate for continuous seamless loop) -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EPs%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Photoshop">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EPr%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Premiere Pro">
+                <img src="https://cdn.simpleicons.org/googlegemini/white" class="ticker-item" alt="Gemini">
+                <img src="https://cdn.simpleicons.org/openai/white" class="ticker-item" alt="ChatGPT">
+                <img src="https://cdn.simpleicons.org/anthropic/white" class="ticker-item" alt="Claude">
+                <img src="https://cdn.simpleicons.org/firebase/white" class="ticker-item" alt="Firebase">
+                <img src="https://cdn.simpleicons.org/replit/white" class="ticker-item" alt="Replit">
+                <img src="https://cdn.simpleicons.org/visualstudiocode/white" class="ticker-item" alt="VS Code">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EAe%3C/text%3E%3C/svg%3E" class="ticker-item" alt="After Effects">
+                <img src="https://cdn.simpleicons.org/blender/white" class="ticker-item" alt="Blender">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EBr%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Bridge">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EMe%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Media Encoder">
+                <img src="https://cdn.simpleicons.org/davinciresolve/white" class="ticker-item" alt="DaVinci Resolve">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='15' fill='none' stroke='white' stroke-width='8'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'%3EAu%3C/text%3E%3C/svg%3E" class="ticker-item" alt="Adobe Audition">
+
+            </div>
+        </div>
+
+        <!-- QUALIFICATIONS BENTO -->
+        <div class="bento">
+            <div class="glass bento-card">
+                <h4>Professional Training</h4>
+                <div class="list-item">
+                    <span>Photography Masterclass</span>
+                    <span class="highlight">Ongoing</span>
+                </div>
+                <div class="list-item">
+                    <span>NVQ Level 3 (IT Operations)</span>
+                    <span class="highlight">Certified</span>
+                </div>
+                <div class="list-item">
+                    <span>Graphic Design (PSD Academy)</span>
+                    <span class="highlight">2023</span>
+                </div>
+            </div>
+
+            <div class="glass bento-card">
+                <h4>Academic Background</h4>
+                <div class="list-item">
+                    <span>G.C.E. A/L (Arts)</span>
+                    <span class="highlight">2025</span>
+                </div>
+                <div class="list-item">
+                    <span>ICT</span>
+                    <span class="highlight">C</span>
+                </div>
+                <div class="list-item">
+                    <span>Econ & Media Studies</span>
+                    <span class="highlight">S</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Enhanced Background Script -->
+    <script>
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height, particles;
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            const particleCount = width < 768 ? 40 : 85; 
+
+            for(let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.8 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3
+                });
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, width, height);
+            
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+            
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if(p.x < 0 || p.x > width) p.vx *= -1;
+                if(p.y < 0 || p.y > height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.lineWidth = 0.8;
+            for(let i = 0; i < particles.length; i++) {
+                for(let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if(distance < 160) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 - distance/800})`;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    </script>
+</body>
+</html>
